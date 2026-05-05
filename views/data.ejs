@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Table</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 60%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #e0f7fa;
+        }
+
+        td {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h2>Student Result Table</h2>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Result</th>
+        </tr>
+        <% for(var i=0; i<students.length; i++) { %>
+        <tr>
+            <td><%= students[i].name %></td>
+            <td><%= students[i].marks %></td>
+            <td>
+                <% if(students[i].marks >= 50) { %>
+                    Pass
+                <% } else { %>
+                    Fail
+                <% } %>
+            </td>
+        </tr>
+        <% } %>
+    </table>
+</body>
+</html>
